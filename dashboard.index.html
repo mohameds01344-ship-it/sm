@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أبو عمار السوري — لوحة التحكم</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">RESTAURANT <span>CMS</span></div>
+  <button data-tab="overview" class="tab active">📊 نظرة عامة</button>
+  <button data-tab="branding" class="tab">🎨 الهوية واللوجو</button>
+  <button data-tab="hero" class="tab">🖼️ Hero</button>
+  <button data-tab="features" class="tab">✨ المميزات</button>
+  <button data-tab="menu" class="tab">🍽️ المنيو</button>
+  <button data-tab="reviews" class="tab">⭐ التقييمات</button>
+  <button data-tab="about" class="tab">📖 About</button>
+  <button data-tab="contact" class="tab">📞 التواصل</button>
+  <button data-tab="social" class="tab">🔗 السوشيال</button>
+  <button data-tab="promo" class="tab">🎁 العرض</button>
+  <button data-tab="advanced" class="tab">⚙️ البيانات</button>
+  <a href="index.html" target="_blank" class="view">↗ فتح الموقع</a>
+</aside>
+<main class="main">
+<header class="top"><div><small>RESTAURANT WEBSITE BUILDER</small><h1>لوحة التحكم</h1></div><div class="actions"><button id="reset" class="danger">إعادة الافتراضي</button><button id="export" class="secondary">تصدير البيانات</button><label class="import secondary">استيراد JSON<input id="import" type="file" accept=".json,application/json"></label><button id="save" class="primary">حفظ التغييرات</button></div></header>
+
+<section id="overview" class="panel activePanel">
+<h2>نظرة عامة</h2><div class="stats"><div><span>المنتجات</span><b id="statProducts">0</b></div><div><span>التصنيفات</span><b id="statCategories">0</b></div><div><span>التقييمات</span><b id="statReviews">0</b></div><div><span>البيانات</span><b id="statFields">0+</b></div></div>
+<div class="notice">كل التعديلات تعمل Static وتُحفظ في <b>localStorage</b>. بعد الحفظ افتح الموقع في نفس المتصفح لمشاهدة التغييرات.</div></section>
+
+<section id="branding" class="panel"><h2>الهوية واللوجو</h2><div class="formgrid">
+<label>اسم المطعم<input data-path="config.restaurantName"></label>
+<label>اللوجو — ارفع صورة<input id="logoUpload" type="file" accept="image/*"><img id="logoPreview" class="preview logoPreview"></label>
+<label>رابط اللوجو (اختياري)<input data-path="config.logo"></label>
+<label>اللون الأساسي<input data-path="theme.primary" type="color"></label>
+<label>اللون الأساسي الداكن<input data-path="theme.primaryDark" type="color"></label>
+<label>اللون الثانوي<input data-path="theme.secondary" type="color"></label>
+<label>لون الخلفية<input data-path="theme.background" type="color"></label>
+<label>لون الكروت<input data-path="theme.card" type="color"></label>
+<label>لون النص<input data-path="theme.text" type="color"></label>
+<label>لون النص الهادئ<input data-path="theme.muted" type="color"></label>
+</div></section>
+
+<section id="hero" class="panel"><h2>Hero Section</h2><div class="formgrid">
+<label>Eyebrow<input data-path="hero.eyebrow"></label><label>العنوان<input data-path="hero.title"></label>
+<label>الكلمة المميزة<input data-path="hero.highlight"></label><label>الوصف<textarea data-path="hero.description"></textarea></label>
+<label>صورة Hero<input id="heroUpload" type="file" accept="image/*"><img id="heroPreview" class="preview"></label><label>رابط الصورة<input data-path="hero.image"></label>
+<label>زر القائمة<input data-path="hero.menuButton"></label><label>زر الطلب<input data-path="hero.orderButton"></label>
+</div></section>
+
+<section id="features" class="panel"><div class="sectionTop"><h2>المميزات</h2><button class="primary small" onclick="addFeature()">+ إضافة</button></div><div id="featuresEditor"></div></section>
+
+<section id="menu" class="panel"><div class="sectionTop"><h2>المنيو</h2><div><button class="secondary small" onclick="addCategory()">+ تصنيف</button><button class="primary small" onclick="addProduct()">+ منتج</button></div></div><div id="categoriesEditor"></div><div id="productsEditor"></div></section>
+
+<section id="reviews" class="panel"><div class="sectionTop"><h2>التقييمات</h2><button class="primary small" onclick="addReview()">+ إضافة</button></div><div id="reviewsEditor"></div></section>
+
+<section id="about" class="panel"><h2>About / قصتنا</h2><div class="formgrid">
+<label>Eyebrow<input data-path="about.eyebrow"></label><label>العنوان<input data-path="about.title"></label><label>الكلمة المميزة<input data-path="about.highlight"></label>
+<label>الفقرة الأولى<textarea data-path="about.text1"></textarea></label><label>الفقرة الثانية<textarea data-path="about.text2"></textarea></label>
+<label>الصورة<input id="aboutUpload" type="file" accept="image/*"><img id="aboutPreview" class="preview"></label><label>رابط الصورة<input data-path="config.images.about"></label>
+</div><div id="statsEditor" class="statsEditor"></div></section>
+
+<section id="contact" class="panel"><h2>التواصل</h2><div class="formgrid">
+<label>رقم WhatsApp<input data-path="config.whatsappNumber"></label><label>رقم الهاتف<input data-path="config.phoneNumber"></label>
+<label>العنوان<input data-path="config.address"></label><label>مواعيد العمل<input data-path="config.hours"></label><label>العملة<input data-path="config.currency"></label>
+</div></section>
+
+<section id="social" class="panel"><h2>Social Links</h2><div class="formgrid"><label>Instagram<input data-path="config.social.instagram"></label><label>Facebook<input data-path="config.social.facebook"></label><label>TikTok<input data-path="config.social.tiktok"></label></div></section>
+
+<section id="promo" class="panel"><h2>العرض</h2><div class="formgrid"><label>Eyebrow<input data-path="promo.eyebrow"></label><label>العنوان<input data-path="promo.title"></label><label>الوصف<textarea data-path="promo.description"></textarea></label><label>نص الزر<input data-path="promo.button"></label></div></section>
+
+<section id="advanced" class="panel"><h2>إدارة البيانات</h2><p>استخدم التصدير كنسخة احتياطية. الاستيراد يستبدل بيانات الموقع بالكامل بعد التأكيد.</p><textarea id="jsonBox" class="jsonBox"></textarea><button class="secondary" onclick="loadJsonBox()">تحميل JSON في المحرر</button></section>
+<div id="toast"></div>
+</main></div>
+<script src="dashboard.js"></script>
+</body></html>
